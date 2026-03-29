@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/grades.css' %}">
+{% endblock %}
+{%block content%}
+<div class="page">
+
+{% if msg %}
+<div class="{% if status == 'success' %}msg{% else %}msg-error{% endif %}" >{{ msg }}</div>
+{% endif %}
+
+<h1>Grades</h1>
+
+<!-- FORM -->
+<div class="form-card">
+<h2>Add a Grade</h2>
+<form action="#" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-grid">
+    <div class="form-group">
+        <label for="student_id">student ID</label>
+        <input type="number" id="student_id" name="student_id" placeholder="1" required>
+    </div>
+    <div class="form-group">
+        <label for="subject_id">subject ID</label>
+        <input type="number" id="subject_id" name="subject_id" placeholder="1" required>
+    </div>
+    <div class="form-group">
+        <label for="grade">grade</label>
+        <input type="number" id="grade" name="grade" placeholder="1" required>
+    </div>
+    </div>
+    <button type="submit" class="btn-submit">Add Grade</button>
+</form>
+</div>
+<!-- search bar -->
+ <form method="GET" action="{% url 'grades_search' %}">
+    <div class="search-bar">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="gray" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+  </svg>
+  <input type="text" name="student_name" placeholder="Search by student name">
+</div>
+ </form>
+
+
+<!-- TABLE -->
+<div class="table-card">
+<table>
+    <thead>
+    <tr>
+        <th>student ID</th>
+        <th>subject ID</th>
+        <th>grade</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for grade in grades %}
+    <tr>
+        <td>{{ grade.student__name }}</td>
+        <td>{{ grade.subject__name }}</td>
+        <td>{{grade.grade}}</td>
+        <td><a class="delete-btn" href="{% url 'grade_delete' grade.id %}">Delete</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="empty">No grades yet. Add one above!</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+</div>
+{%endblock content%}

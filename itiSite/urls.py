@@ -24,6 +24,9 @@ from django.conf import settings
 urlpatterns = [
     path("students/",include("students.urls")),
     path("contact-us/",include("feedback.urls")),
+    path("subjects/",include("subjects.urls")),
+    path("grades/",include("grades.urls")), 
+    path("user/",include("user.urls")),  
     path('admin/', admin.site.urls),
     path("",include("home.urls"))
     

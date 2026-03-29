@@ -1,7 +1,9 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from .models import FeedBack
 # Create your views here.
 def contactUs(request):
+    if not request.session.get('user_id'):
+        return redirect('login')
     if request.method == "POST":
         email = request.POST.get("email")
         message = request.POST.get("message")

@@ -2,6 +2,8 @@ from django.shortcuts import redirect, render
 from .models import Student
 # Create your views here.
 def students(request):
+  if not request.session.get('user_id'):
+        return redirect('login')
   if request.method == "GET":
     students = Student.objects.all()
     return render(request,"students.html",{"students":students})
@@ -16,7 +18,8 @@ def students(request):
     return render(request, "students.html", {"students": students,'msg':f"Student {student.name} was created successfully!"})
 
 def student_delete(request, id):
-        student = Student.objects.get(id=id)
-        student.delete()
-        students = Student.objects.all()
-        return redirect("students")
+    if not request.session.get('user_id'):
+      return redirect('login')
+    student = Student.objects.get(id=id)
+    student.delete()
+    return redirect("students")

@@ -1,0 +1,14 @@
+/* add to login.css */
+.radio-group {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 15px;
+  color: #333;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
