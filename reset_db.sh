@@ -1,6 +1,6 @@
 #!/bin/bash
 #swap to you user name here
-
+set -e
 #remeber to close all instances and app using postgres before running the script
 export PGPASSWORD=123456
 export PGHOST=localhost

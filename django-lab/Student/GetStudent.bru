@@ -1,0 +1,20 @@
+meta {
+  name: GetStudent
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/students/
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Token 781202f7582d4db893f2b2bc57ad740d8c09b78b
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

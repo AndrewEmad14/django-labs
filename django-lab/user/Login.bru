@@ -1,0 +1,28 @@
+meta {
+  name: Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/user/login/
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: s@gmail.com
+  password: 123456
+}
+
+body:json {
+  {
+    "username":"ahmed_hassan",
+    "password":"ahmed1234"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

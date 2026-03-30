@@ -1,0 +1,30 @@
+meta {
+  name: ReplaceSubject
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{base_url}}/subjects/:pk/
+  body: json
+  auth: inherit
+}
+
+params:path {
+  pk: 1
+}
+
+headers {
+  Authorization: Token 781202f7582d4db893f2b2bc57ad740d8c09b78b
+}
+
+body:json {
+  {
+    "name":"C++"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

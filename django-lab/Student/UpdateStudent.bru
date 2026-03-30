@@ -1,0 +1,31 @@
+meta {
+  name: UpdateStudent
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{base_url}}/students/:id/
+  body: multipartForm
+  auth: inherit
+}
+
+params:path {
+  id: 1
+}
+
+headers {
+  Authorization: Token 781202f7582d4db893f2b2bc57ad740d8c09b78b
+}
+
+body:multipart-form {
+  name: andrew
+  ~age: 
+  ~email: 
+  ~image: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

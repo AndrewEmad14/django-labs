@@ -1,0 +1,27 @@
+meta {
+  name: CreateStudent
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/students/
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Authorization: Token 781202f7582d4db893f2b2bc57ad740d8c09b78b
+}
+
+body:multipart-form {
+  name: david
+  age: 29
+  email: d@gmail.com
+  image: @file(/home/andrew-emad/Documents/django_labs/django-labs/media/students/7_dkslSbm.jpg)
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

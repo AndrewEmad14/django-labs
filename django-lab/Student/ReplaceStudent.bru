@@ -1,0 +1,31 @@
+meta {
+  name: ReplaceStudent
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{base_url}}/students/:id/
+  body: multipartForm
+  auth: inherit
+}
+
+params:path {
+  id: 1
+}
+
+headers {
+  Authorization: Token 781202f7582d4db893f2b2bc57ad740d8c09b78b
+}
+
+body:multipart-form {
+  name: seif
+  age: 27
+  email: s@gmail.com
+  image: @file(/home/andrew-emad/Documents/django_labs/django-labs/media/students/1_sYkoAmq_Hx4hLKg_F5fBsnu_r2ZNjEW.jpg)
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,28 @@
+meta {
+  name: register
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/user/register/
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+          "username": "ahmed_hassan",
+          "email": "ahmed.hassan@gmail.com",
+          "password": "ahmed1234",
+          "website": "https://ahmedhassan.dev",
+          "gender": "male",
+          "first_name": "Ahmed",
+          "last_name": "Hassan"
+      }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

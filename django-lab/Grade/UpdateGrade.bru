@@ -1,0 +1,32 @@
+meta {
+  name: UpdateGrade
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{base_url}}/grades/:pk/
+  body: json
+  auth: inherit
+}
+
+params:path {
+  pk: 3
+}
+
+headers {
+  Authorization: Token 781202f7582d4db893f2b2bc57ad740d8c09b78b
+}
+
+body:json {
+     {
+      
+          "grade": 70
+        
+      }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
