@@ -5,9 +5,13 @@ meta {
 }
 
 get {
-  url: {{base_url}}/grades
+  url: {{base_url}}/grades/?name=david
   body: none
   auth: inherit
+}
+
+params:query {
+  name: david
 }
 
 headers {

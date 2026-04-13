@@ -19,7 +19,8 @@ def grades(request):
     grades = Grade.objects.select_related('student','subject')
     if request.method == "GET":
         name=request.query_params.get('name') or ''
-        grade = Grade.objects.filter(student__name__icontains = name).select_related('student','subject')
+       
+        grades = Grade.objects.filter(student__name__icontains = name).select_related('student','subject')
         paginator = PageNumberPagination()
         result_page = paginator.paginate_queryset(grades, request) 
         serializer = GradeSerializer(result_page, many=True)
